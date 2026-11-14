@@ -20,7 +20,7 @@ else
     export PORTALS_PUBLISH=true
 
     printf %"s\n" "Attempting to build and publish Portals version $PORTALS_VERSION"
-    $ANDROID_DIR/gradlew -p $ANDROID_DIR clean build publishReleasePublicationToSonatypeRepository closeAndReleaseSonatypeStagingRepository --max-workers 1 -Pandroid.useAndroidX=true -Pandroid.enableJetifier=true > $LOG_OUTPUT 2>&1
+    $ANDROID_DIR/gradlew -p $ANDROID_DIR clean build publishReleasePublicationToSonatypeRepository closeAndReleaseSonatypeStagingRepository --max-workers 1 > $LOG_OUTPUT 2>&1
 
     echo $RESULT
 

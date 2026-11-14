@@ -14,10 +14,6 @@ task androidSourcesJar(type: Jar) {
     }
 }
 
-artifacts {
-    archives androidSourcesJar
-}
-
 group = 'io.ionic'
 version = LIB_VERSION
 
@@ -26,9 +22,9 @@ afterEvaluate {
         publications {
             release(MavenPublication) {
                 // Coordinates
-                groupId 'io.ionic'
-                artifactId 'portals'
-                version LIB_VERSION
+                groupId = 'io.ionic'
+                artifactId = 'portals'
+                version = LIB_VERSION
 
                 // Two artifacts, the `aar` (or `jar`) and the sources
                 if (project.plugins.findPlugin("com.android.library")) {
