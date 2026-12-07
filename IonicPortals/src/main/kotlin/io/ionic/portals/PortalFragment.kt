@@ -39,7 +39,6 @@ open class PortalFragment : Fragment {
     var onBridgeAvailable: ((bridge: Bridge) -> Unit)? = null
 
     private var bridge: Bridge? = null
-    private var keepRunning = true
     private val initialPlugins: MutableList<Class<out Plugin?>> = ArrayList()
     private val initialPluginInstances: MutableList<Plugin> = ArrayList()
     private var config: CapConfig? = null
@@ -382,7 +381,6 @@ open class PortalFragment : Fragment {
                 bridge = bridgeBuilder.create()
 
                 setupPortalsJS()
-                keepRunning = bridge?.shouldKeepRunning()!!
 
                 onBridgeAvailable?.let { onBridgeAvailable -> bridge?.let { bridge -> onBridgeAvailable(bridge)} }
             }
